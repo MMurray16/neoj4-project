@@ -1,0 +1,10 @@
+Dataset used: MovieLens Latest Small Dataset - recommended for education and development - https://grouplens.org/datasets/movielens/
+
+I chose this dataset because we already did something similar in class with movies and it was easy for me to see the connection and thought it would be a good project. I chose this dataset because it seemed like a reasonable amount of data to graph as well as it seemed very trust worthy and organized well for education purposes.
+
+Process to obtain data
+Downloaded ml-latest-small.zip
+Created Neo4j database MovieGraphProject
+Copied movies.csv, ratings.csv, tags.csv, and links.csv into Neo4j import folder
+Verified import access using: LOAD CSV WITH HEADERS FROM 'file:///movies.csv' AS row RETURN row LIMIT 5; which succeded.
+
