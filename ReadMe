@@ -20,3 +20,47 @@ Total Nodes: 10,371
 Movie to Genre Relationships: 22050
 User to Move Rating Relationships: 100,836
 Total Relationships: 122,886
+
+MATCH (x) RETURN count(x) AS NumNodes; :
+
+
+
+
+MATCH ()-[r]->() RETURN count(r) AS NumRelationships; :
+
+
+
+
+
+Variety:
+
+User Ratings
+MATCH (u:User)-[r:RATED]->(m:Movie) RETURN u,r,m LIMIT 25; :
+
+
+Movie Genres
+MATCH (m:Movie)-[r:IN_GENRE]->(g:Genre) RETURN m,r,g LIMIT 50; :
+
+
+Five-Star Ratings
+MATCH (u:User)-[r:RATED]->(m:Movie) WHERE r.rating = 5 RETURN u,r,m LIMIT 50; :
+
+
+User, Movie, and Genre Connections
+MATCH (u:User)-[r:RATED]->(m:Movie)-[g:IN_GENRE]->(genre:Genre) RETURN u,r,m,g,genre LIMIT 50; :
+
+
+Adventure Movies
+MATCH (m:Movie)-[r:IN_GENRE]->(g:Genre) WHERE g.name = 'Adventure' RETURN m,r,g LIMIT 50; :
+
+
+
+Bells & Whistles:
+-Imported a large MovieLens dataset with 10,371 nodes and 122,886 relationships.
+-Created unique constraints for Movie, User, and Genre nodes.
+-Added meaningful node labels: movie titles, genre names, and user IDs.
+-Added custom D3 node colors for Movies, Users, and Genres.
+-Adjusted D3 force layout spacing to make graphs easier to read.
+-Added a preset-query dropdown so users can choose common queries instead of typing all Cypher queries manually.
+-Used node properties in the visualization, including movie titles, genre names, and user IDs.
+
