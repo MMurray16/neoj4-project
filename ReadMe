@@ -8,3 +8,15 @@ Created Neo4j database MovieGraphProject
 Copied movies.csv, ratings.csv, tags.csv, and links.csv into Neo4j import folder
 Verified import access using: LOAD CSV WITH HEADERS FROM 'file:///movies.csv' AS row RETURN row LIMIT 5; which succeded.
 
+
+Volume:
+
+The database contains
+
+Movie Numbers: 9742
+User Nodes: 610
+Genre Nodes: 19
+Total Nodes: 10,371
+Movie to Genre Relationships: 22050
+User to Move Rating Relationships: 100,836
+Total Relationships: 122,886
