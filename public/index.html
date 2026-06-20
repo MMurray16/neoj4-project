@@ -8,10 +8,23 @@
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
+  <div id="controls">
+    <select id="preset-query">
+      <option value="">Choose a preset query</option>
+      <option value="MATCH (u:User)-[r:RATED]->(m:Movie) RETURN u,r,m LIMIT 25;">User Ratings</option>
+      <option value="MATCH (m:Movie)-[r:IN_GENRE]->(g:Genre) RETURN m,r,g LIMIT 50;">Movie Genres</option>
+      <option value="MATCH (u:User)-[r:RATED]->(m:Movie) WHERE r.rating = 5 RETURN u,r,m LIMIT 50;">5-Star Ratings</option>
+      <option value="MATCH (u:User)-[r:RATED]->(m:Movie)-[g:IN_GENRE]->(genre:Genre) RETURN u,r,m,g,genre LIMIT 50;">User to Movie to Genre</option>
+      <option value="MATCH (m:Movie)-[r:IN_GENRE]->(g:Genre) WHERE g.name = 'Adventure' RETURN m,r,g LIMIT 50;">Adventure Movies</option>
+    </select>
+
+    <input name="cypher-query" placeholder="Cypher Query" id="cypher-query"
+      value="MATCH (u:User)-[r:RATED]->(m:Movie) RETURN u,r,m LIMIT 25;">
+
+    <input type="button" value="Run Query" id="query-btn">
+  </div>
+
   <svg></svg>
-  <input name="cypher-query" placeholder="Cypher Query" id="cypher-query"
-    value="MATCH (n1 {name: 'Eagle'})-[r:EATS*..2]->(n2) RETURN n1,r,n2">
-  <input type="button" value="Run Query" id="query-btn">
 </body>
 </html>
 

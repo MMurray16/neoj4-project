@@ -1,46 +1,69 @@
-body { 
-  margin: 0; 
-  overflow: hidden; 
-}
-svg { 
-  width: 100vw; 
-  height: 100vh; 
-}
-circle { 
-  stroke: #fff; 
-  stroke-width: 1.5px;
-}
-line { 
-  stroke: #999; 
-  stroke-opacity: 0.6; 
-}
-text {
-  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
-  font-size: 1rem;
-}
-input {
-  position: fixed;
-  top: 0;
-  padding: .5em;
-}
-input#cypher-query {
-  left: 0;
-  width: calc( 100vw - 100px );
-}
-input#query-btn {
-  right: 0;
-  width: 100px;
+body {
+  margin: 0;
+  overflow: hidden;
 }
 
-/*
-  Update these styles to fit your data
-*/
-.Animal {
-  fill: red;
+svg {
+  width: 100vw;
+  height: 100vh;
 }
-.Food {
-  fill: blue;
+
+circle {
+  stroke: #fff;
+  stroke-width: 1.5px;
 }
-.Animal.Food {
-  fill: purple;
+
+line {
+  stroke: #999;
+  stroke-opacity: 0.6;
+}
+
+text {
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode',
+    'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  font-size: 1rem;
+}
+
+/* Controls Bar */
+
+#controls {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: white;
+  padding: 10px;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+#preset-query {
+  width: 220px;
+  padding: 8px;
+  margin-right: 10px;
+}
+
+#cypher-query {
+  width: calc(100% - 450px);
+  padding: 8px;
+}
+
+#query-btn {
+  width: 120px;
+  padding: 8px;
+  margin-left: 10px;
+}
+
+/* MovieLens graph node styles */
+
+.Movie {
+  fill: #4f8cff;
+}
+
+.User {
+  fill: #52b788;
+}
+
+.Genre {
+  fill: #f4a261;
 }

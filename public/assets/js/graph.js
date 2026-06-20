@@ -11,10 +11,10 @@ document.querySelector( `#query-btn` ).addEventListener( `click`, () => {
 
       // Create d3.js simulation with several forces
       const simulation = d3.forceSimulation( data.nodes )
-        .force( `link`, d3.forceLink( data.links ).id( d => d.id ).distance( 150 ) )
+        .force( `link`, d3.forceLink( data.links ).id( d => d.id ).distance( 250 ) )
         .force( `charge`, d3.forceManyBody().strength( -500 ) )
         .force( `center`, d3.forceCenter( width / 2, height / 2 ) )
-        .force( `collide`, d3.forceCollide( 60 ) );
+        .force( `collide`, d3.forceCollide( 100 ) );
 
       // Create relationships (edges)
       const link = svg.append( `g` )
@@ -37,9 +37,27 @@ document.querySelector( `#query-btn` ).addEventListener( `click`, () => {
         .selectAll( `text` )
         .data( data.nodes )
         .join( `text` )
-        .text( d => d.properties.name || d.label )
-        .attr( `dx`, 25 )
-        .attr( `dy`, `.35em` );
+        .text( d => 
+        {
+          if ( d.label === `Movie` ) 
+          {
+            return d.properties.title;
+          }
+
+          if ( d.label === `Genre` ) 
+          {
+            return d.properties.name;
+          }
+
+          if ( d.label === `User` ) 
+          {
+            return `User ${d.properties.userId.low || d.properties.userId}`;
+          }
+
+         return d.label;
+        })
+  .attr( `dx`, 25 )
+  .attr( `dy`, `.35em` );
 
       // Position relationship and node elements
       simulation.on( `tick`, () => {
@@ -83,5 +101,13 @@ document.querySelector( `#query-btn` ).addEventListener( `click`, () => {
 document.querySelector( `#cypher-query` ).addEventListener( `keyup`, event => {
   if ( event.key === `Enter` ) {
     document.querySelector( `#query-btn` ).click();
+  }
+});
+
+document.querySelector( `#preset-query` ).addEventListener( `change`, event => {
+  const selectedQuery = event.target.value;
+
+  if ( selectedQuery ) {
+    document.querySelector( `#cypher-query` ).value = selectedQuery;
   }
 });

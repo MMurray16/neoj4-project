@@ -16,7 +16,7 @@ const driver = neo4j.driver(
   neo4j.auth.basic( `neo4j`, `student1` )
 );
 // Update with your Neo4j database name:
-const session = driver.session( { database: `animals` } ); 
+const session = driver.session( { database: `moviegraphproject` } ); 
 
 app.use( express.static( `public` ) );
 
